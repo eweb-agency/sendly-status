@@ -1,33 +1,33 @@
 {
-	"checkedAt": "2026-12-25T18:56:48.430Z",
+	"checkedAt": "2026-12-25T23:14:54.748Z",
 	"allUp": false,
 	"monitors": {
 		"portail": {
 			"up": false,
 			"status": null,
-			"ms": 188,
+			"ms": 206,
 			"error": "TypeError",
-			"checkedAt": "2026-12-25T18:56:48.430Z"
+			"checkedAt": "2026-12-25T23:14:54.748Z"
 		},
 		"espace-marketing": {
 			"up": false,
 			"status": null,
-			"ms": 142,
+			"ms": 61,
 			"error": "TypeError",
-			"checkedAt": "2026-12-25T18:56:48.430Z"
+			"checkedAt": "2026-12-25T23:14:54.748Z"
 		},
 		"suivi": {
 			"up": false,
 			"status": null,
-			"ms": 34,
+			"ms": 61,
 			"error": "TypeError",
-			"checkedAt": "2026-12-25T18:56:48.430Z"
+			"checkedAt": "2026-12-25T23:14:54.748Z"
 		},
 		"envoi": {
 			"up": true,
 			"status": 401,
-			"ms": 368,
-			"checkedAt": "2026-12-25T18:56:48.430Z"
+			"ms": 623,
+			"checkedAt": "2026-12-25T23:14:54.748Z"
 		}
 	}
 }
