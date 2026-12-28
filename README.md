@@ -94,7 +94,8 @@ Tant qu'elle est vide, aucun lien n'est affiché — pas de lien mort.
 
 ## Exploitation
 
-**La sonde tourne toutes les 5 minutes** (`.github/workflows/probe.yml`) et
+**La sonde est demandée toutes les 5 minutes**, mais GitHub ne la lance en
+réalité que toutes les 6 h environ (`.github/workflows/probe.yml`). Elle
 publie ses mesures dans `data/`. Chaque publication déclenche un redéploiement
 Vercel : la page est donc à jour sans intervention.
 

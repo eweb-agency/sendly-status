@@ -25,6 +25,8 @@ import { join } from "node:path";
 
 const DATA = new URL("../data/", import.meta.url).pathname;
 const TIMEOUT_MS = 15_000;
+/** Une panne n'est retenue que si elle dure : seconde mesure après ce délai. */
+const CONFIRM_MS = 45_000;
 /** Au-delà, l'historique est tronqué : c'est la fenêtre affichée. */
 const HISTORY_DAYS = 90;
 
@@ -92,8 +94,16 @@ async function main() {
 	const day = today();
 	const results = {};
 
-	for (const monitor of monitors) {
-		const result = await probe(monitor);
+	const measured = await Promise.all(monitors.map(probe));
+	if (measured.some((r) => !r.up)) {
+		await new Promise((done) => setTimeout(done, CONFIRM_MS));
+		for (const [i, monitor] of monitors.entries()) {
+			if (!measured[i].up) measured[i] = await probe(monitor);
+		}
+	}
+
+	for (const [i, monitor] of monitors.entries()) {
+		const result = measured[i];
 		results[monitor.id] = { ...result, checkedAt };
 
 		// Agrégat journalier : on compte les succès sur le nombre de mesures.

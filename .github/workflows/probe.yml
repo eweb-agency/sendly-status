@@ -1,9 +1,12 @@
 name: Sonde de disponibilité
 
-# Toutes les 5 minutes. GitHub traite les crons en « meilleur effort » : un tour
-# peut être retardé de quelques minutes en période de charge. Ce n'est pas un
-# problème ici — l'agrégat est journalier, et un tour manqué ne fausse pas un
-# pourcentage calculé sur des centaines de mesures.
+# Demandée toutes les 5 minutes, mais GitHub traite les crons en « meilleur
+# effort » : mesuré en décembre 2026, un tour passe toutes les 6 h en moyenne,
+# avec des écarts allant jusqu'à 20 h. Cette sonde est donc un filet lent, pas
+# une alerte rapide.
+#
+# Le dernier pas échoue si un service ne répond pas : GitHub prévient alors le
+# propriétaire. Les mesures sont publiées avant.
 on:
   schedule:
     - cron: "*/5 * * * *"
@@ -45,3 +48,11 @@ jobs:
           # rejoue par-dessus plutôt que d'échouer.
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push
+
+      - name: Prévenir si un service ne répond pas
+        run: |
+          node -e '
+            const s = JSON.parse(require("fs").readFileSync("data/status.json", "utf8"));
+            const ko = Object.entries(s.monitors).filter(([, m]) => !m.up).map(([id]) => id);
+            if (ko.length) { console.log("::error::Ne répond pas : " + ko.join(", ")); process.exit(1); }
+          '
